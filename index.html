@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Mai ✨</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Dancing+Script:wght@400;700&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background: linear-gradient(135deg, #fff5f7 0%, #fffbf0 50%, #ffffff 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            overflow-x: hidden;
+            position: relative;
+            padding: 40px 20px 20px 20px;
+        }
+
+        .main-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            max-width: 1200px;
+            flex: 1;
+        }
+
+        .sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: radial-gradient(circle, #d4af37 0%, transparent 70%);
+            border-radius: 50%;
+            animation: sparkleFloat 6s ease-in-out infinite;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        @keyframes sparkleFloat {
+            0%, 100% { 
+                opacity: 0; 
+                transform: translateY(0) scale(0);
+            }
+            10% { 
+                opacity: 0.8; 
+                transform: translateY(-20px) scale(1);
+            }
+            50% { 
+                opacity: 0.6; 
+                transform: translateY(-100px) scale(1.2);
+            }
+            90% { 
+                opacity: 0.3; 
+                transform: translateY(-180px) scale(0.8);
+            }
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 40px;
+            animation: fadeInDown 1s ease-out;
+            flex-shrink: 0;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 8vw, 4.5rem);
+            font-weight: 300;
+            color: #8b6f6f;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+
+        .hero .name {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(2rem, 6vw, 3.5rem);
+            color: #c48b7f;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .hero .details {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(0.9rem, 2vw, 1.1rem);
+            color: #a08080;
+            font-weight: 300;
+            letter-spacing: 3px;
+        }
+        
+        .card-container {
+            perspective: 1500px;
+            margin-bottom: 30px;
+            flex-shrink: 0;
+            height: 600px;          /* 👈 bằng height card */
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+        }
+
+
+        .card {
+            width: clamp(320px, 90vw, 500px);
+            height: 600px;          /* 👈 cố định */
+            max-height: 600px;      /* 👈 khóa chiều cao */
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 1s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            margin: 0 auto;
+        }
+
+
+        .card.opened {
+            transform: rotateY(180deg);
+        }
+
+        .card.opened .card-front {
+            display: none;
+        }
+
+        .card.opened .card-back {
+            display: flex;
+        }
+
+        .card-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(196, 139, 127, 0.25);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+        }
+
+        .card-front {
+            background: linear-gradient(135deg, #fef5f5 0%, #fff9f4 100%);
+            border: 2px solid #f0e5e0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-front::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 80px;
+            background: radial-gradient(circle, #d4af37 0%, #c9a961 100%);
+            border-radius: 50%;
+            clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+        }
+
+        .envelope-icon {
+            font-size: clamp(4rem, 12vw, 6rem);
+            margin-bottom: 30px;
+            margin-top: 40px;
+            color: #c48b7f;
+            opacity: 0.9;
+        }
+
+        .card-front .instruction {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+            color: #9d7f7f;
+            text-align: center;
+            font-weight: 300;
+            letter-spacing: 1px;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.7; }
+            50% { opacity: 1; }
+        }
+
+        .card-back {
+            background: linear-gradient(135deg, #fffbf7 0%, #fff5f0 100%);
+            border: 2px solid #f0e5e0;
+            transform: rotateY(180deg);
+            overflow-y: auto;
+            scrollbar-gutter: stable;
+            height: 100%;            /* 👈 thêm */
+            padding: 40px 30px;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+
+        .card-back::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .card-back::-webkit-scrollbar-track {
+            background: #f5ebe5;
+            border-radius: 10px;
+        }
+
+        .card-back::-webkit-scrollbar-thumb {
+            background: #d4af37;
+            border-radius: 10px;
+        }
+
+        .message {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(1rem, 3vw, 1.35rem);
+            line-height: 1.8;
+            color: #6d5a5a;
+            text-align: center;
+            margin-bottom: 30px;
+            font-weight: 400;
+            max-width: 100%;
+        }
+
+        .signature {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(1.2rem, 3.8vw, 1.7rem);
+            color: #c48b7f;
+            text-align: center;
+            font-weight: 600;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #f0d5c8;
+        }
+
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: #d4af37;
+            opacity: 0;
+            animation: confettiFall 3s ease-out forwards;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        @keyframes confettiFall {
+            0% {
+                opacity: 1;
+                transform: translateY(0) rotate(0deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(600px) rotate(720deg);
+            }
+        }
+
+        .footer {
+            margin-top: 20px;
+            text-align: center;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.85rem;
+            color: #b39a9a;
+            font-weight: 300;
+            flex-shrink: 0;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 20px 15px 15px 15px;
+            }
+
+            .hero {
+                margin-bottom: 30px;
+            }
+
+            .card {
+                height: 520px;
+                max-height: 520px;
+            }
+
+            .card-container {
+                height: 520px;
+            }
+
+            .card-back {
+                padding: 35px 25px;
+            }
+
+            .message {
+                line-height: 1.75;
+                font-size: 1.05rem;
+            }
+
+            .envelope-icon {
+                margin-top: 30px;
+                margin-bottom: 25px;
+            }
+
+            .footer {
+                font-size: 0.8rem;
+                margin-top: 15px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .card-back {
+                padding: 30px 20px;
+            }
+
+            .message {
+                font-size: 1rem;
+                line-height: 1.7;
+            }
+        }
+
+        @media (min-width: 601px) and (max-width: 1024px) {
+            .card {
+                max-height: 80vh;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <div class="hero">
+            <h1>Happy Birthday, Mai!</h1>
+            <div class="name">Trần Ngọc Mai</div>
+            <div class="details">06.01.2004 • Ma Kết</div>
+        </div>
+
+        <div class="card-container">
+            <div class="card" id="birthdayCard">
+                <div class="card-face card-front">
+                    <div class="envelope-icon">💌</div>
+                    <p class="instruction">Nhấn để mở thiệp nhé ✨</p>
+                </div>
+                <div class="card-face card-back">
+                    <div class="message">
+                        Ô mắn à, chúc em tuổi mới vui vẻ nhiều sức khỏe. Chúc em nhiều tiền như phú bà, khỏe mạnh như gymer, tốt nghiệp xuất sắc. Tuổi mới bằng tất cả tấm lòng, nhóm lươn này mong em sẽ rực rỡ hơn tuổi cũ, mong em luôn tỏa sáng, lan tỏa ánh sáng đấy đến cho chúng tôi (ánh sáng của money eheheeheh)
+                    </div>
+                    <div class="signature">Nhóm lươn yêu thương 💛</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            Made with love ✨
+        </div>
+    </div>
+
+    <script>
+        const card = document.getElementById('birthdayCard');
+        let isOpened = false;
+
+        // Create sparkles
+        function createSparkles() {
+            for (let i = 0; i < 30; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                sparkle.style.left = Math.random() * 100 + '%';
+                sparkle.style.top = Math.random() * 100 + '%';
+                sparkle.style.animationDelay = Math.random() * 6 + 's';
+                document.body.appendChild(sparkle);
+            }
+        }
+
+        // Create confetti
+        function createConfetti() {
+            const colors = ['#d4af37', '#c48b7f', '#f0d5c8', '#ffd700', '#ffb6c1'];
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.top = '-10px';
+                confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animationDelay = Math.random() * 0.5 + 's';
+                confetti.style.width = (Math.random() * 8 + 4) + 'px';
+                confetti.style.height = (Math.random() * 8 + 4) + 'px';
+                confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                document.body.appendChild(confetti);
+
+                setTimeout(() => confetti.remove(), 3000);
+            }
+        }
+
+        card.addEventListener('click', function() {
+            if (!isOpened) {
+                card.classList.add('opened');
+                createConfetti();
+                isOpened = true;
+            } else {
+                card.classList.remove('opened');
+                isOpened = false;
+            }
+        });
+
+        // Initialize sparkles
+        createSparkles();
+    </script>
+</body>
+</html>
